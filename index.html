@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">TaskFlow</div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-item active" data-view="dashboard">Dashboard</a></li>
+            <li><a href="#" class="nav-item" data-view="schedule">Schedule</a></li>
+            <li><a href="#" class="nav-item" data-view="project">Project</a></li>
+            <li><a href="#" class="nav-item" data-view="documents">Documents</a></li>
+            <li><a href="#" class="nav-item" data-view="mytask">My Task</a></li>
+            <li><a href="#" class="nav-item" data-view="settings">Settings</a></li>
+            <li><a href="#" class="nav-item" data-view="helpcenter">Help Center</a></li>
+            <li><a href="#" class="nav-item" id="logoutBtn">Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <div class="title-heading">
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-actions">
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+                <button class="btn-primary" id="btnNewAutomation">+ New Task</button>
+                
+                <button class="profile-btn" id="profileDropdownBtn">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50" alt="profile" class="avatar">
+                    <span id="profileNameText">Nawsin Tabaassum</span>
+                </button>
+            </div>
+        </header>
+
+        <div id="viewContainer">
+            <div class="dashboard-grid">
+                <div class="kpi-container" id="kpiContainer"></div>
+
+                <div class="card chart-card">
+                    <h3>Weekly Performance</h3>
+                    <div class="bar-chart" id="barChart"></div>
+                </div>
+
+                <div class="card table-card">
+                    <h3>Automation Tasks</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Action Name</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalNewAutomation">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="modal-close" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="automationForm">
+                    <div class="form-group">
+                        <label>Task Name</label>
+                        <input type="text" id="autoName" placeholder="e.g. Daily Database Backup" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="modal-cancel btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalEditProfile">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="profileNameInput" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="modal-cancel btn-secondary">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="modalAlert">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="alertTitle">Notification</h3>
+                <button class="modal-close" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="alertMessage">Action completed successfully.</p>
+                <div class="modal-footer">
+                    <button type="button" class="modal-close-btn btn-primary">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
